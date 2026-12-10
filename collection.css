@@ -1,0 +1,133 @@
+
+#collection-screen {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+    text-align: center;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+#collection-screen[hidden] {
+    display: none;
+}
+
+#collection-screen h1 {
+    font-size: 60px;
+    margin: 10px 0;
+}
+
+.collection-subtitle {
+    color: #a5ad8d;
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+.collection-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.collection-tabs button {
+    width: auto;
+    min-width: 110px;
+    margin: 0;
+    padding: 12px 18px;
+    font-size: 16px;
+    background: #24291e;
+}
+
+.collection-tabs .active-tab {
+    background: #39452b;
+    border-color: #e6b84a;
+    color: #e6b84a;
+}
+
+.collection-tabs button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+#collection-progress {
+    color: #e6b84a;
+    font-size: 16px;
+    text-align: left;
+    margin-bottom: 10px;
+}
+
+#collection-progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #30352a;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+#collection-progress-fill {
+    width: 20%;
+    height: 100%;
+    background: #e6b84a;
+    transition: width 0.3s;
+}
+
+#weapon-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(150px, 1fr)
+    );
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.weapon-card {
+    background: #24291e;
+    border: 1px solid #756238;
+    border-radius: 8px;
+    padding: 18px 10px;
+    min-height: 180px;
+    transition: 0.2s;
+}
+
+.weapon-card:hover {
+    border-color: #e6b84a;
+    transform: translateY(-3px);
+}
+
+.weapon-card.locked {
+    border-color: #363b30;
+    opacity: 0.5;
+}
+
+.weapon-icon {
+    width: 80px;
+    height: 80px;
+    margin: 10px auto;
+    image-rendering: pixelated;
+}
+
+.weapon-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #e6b84a;
+    margin: 10px 0;
+}
+
+.weapon-rarity {
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.weapon-stats {
+    font-size: 12px;
+    color: #a5ad8d;
+    line-height: 1.8;
+}
+
+#collection-back {
+    margin: 15px auto;
+    font-size: 16px;
+}

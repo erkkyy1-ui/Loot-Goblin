@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loot Goblin</title>
+    <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="collection.css">
+<link rel="stylesheet" href="pause.css">
+</head>
+<body>
+
+    <div id="main-menu">
+        <h1>LOOT GOBLIN</h1>
+        <p>Enter the dungeon. Take everything.</p>
+
+        <button id="play-button">Play</button>
+        <button id="collection-button">Collection</button>
+        <button id="settings-button">Settings</button>
+    </div>
+
+<div id="collection-screen" hidden>
+
+    <h1>THE HOARD</h1>
+    <p class="collection-subtitle">
+        Every treasure tells a story.
+    </p>
+
+    <div class="collection-tabs">
+        <button class="active-tab">Weapons</button>
+        <button disabled>Armor</button>
+        <button disabled>Enemies</button>
+        <button disabled>Bosses</button>
+    </div>
+
+    <div id="collection-progress">
+        Weapons Discovered: 1 / 5
+    </div>
+
+    <div id="collection-progress-bar">
+        <div id="collection-progress-fill"></div>
+    </div>
+
+    <div id="weapon-grid"></div>
+
+    <button id="collection-back">
+        Back to Menu
+    </button>
+
+</div>
+
+    <div id="game-screen" hidden>
+        <canvas id="game-canvas" width="960" height="540"></canvas>
+    </div>
+
+<script src="data/weapons.js"></script>
+<script src="assets/weapon-icons.js"></script>
+<script src="collection.js"></script>
+<script src="assets/sprites/gribb/gribb.js"></script>
+<script src="held-weapons.js"></script>
+<script src="assets/sprites/enemies/floor1-5.js"></script>
+<script src="bosses.js"></script>
+<script src="boss-loot.js"></script>
+<script src="dungeon.js"></script>
+<script src="game.js"></script>
+<div id="pause-menu" hidden>
+    <div class="pause-panel">
+
+        <div class="pause-brand">LOOT GOBLIN</div>
+
+        <h1>PAUSED</h1>
+
+        <p class="pause-subtitle">
+            Even greed needs a moment to rest.
+        </p>
+
+        <button id="resume-button">
+            Resume Game
+        </button>
+
+        <button id="settings-button">
+            Settings
+        </button>
+
+        <button id="controls-button">
+            Controls
+        </button>
+
+        <button id="exit-run-button">
+            Exit Run
+        </button>
+
+    </div>
+</div>
+<div id="controls-menu" hidden>
+    <div class="pause-panel">
+
+        <div class="pause-brand">LOOT GOBLIN</div>
+
+        <h1>CONTROLS</h1>
+
+        <div class="control-row">
+            <span>Movement</span>
+            <span>W A S D</span>
+        </div>
+<div class="control-row">
+    <span>Attack</span>
+    <span>SPACE</span>
+</div>
+        <div class="control-row">
+            <span>Interact</span>
+            <span>E</span>
+        </div>
+
+        <div class="control-row">
+            <span>Pause</span>
+            <span>ESC</span>
+        </div>
+
+        <button id="controls-back-button">
+            Back
+        </button>
+
+    </div>
+</div>
+<div id="settings-menu" hidden>
+    <div class="pause-panel">
+
+        <div class="pause-brand">LOOT GOBLIN</div>
+
+        <h1>SETTINGS</h1>
+
+        <div class="control-row">
+            <span>Fullscreen</span>
+            <button id="fullscreen-button">
+                OFF
+            </button>
+        </div>
+
+        <div class="setting-row">
+            <label for="brightness-slider">
+                Brightness
+            </label>
+
+            <span id="brightness-value">100%</span>
+
+            <input type="range"
+                id="brightness-slider"
+                min="50"
+                max="150"
+                value="100">
+        </div>
+
+        <button id="reset-settings-button">
+            Reset Defaults
+        </button>
+
+        <button id="settings-back-button">
+            Back
+        </button>
+
+    </div>
+</div>
+<script src="pause.js"></script>
+<script src="intro.js"></script>
+</body>
+</html>
