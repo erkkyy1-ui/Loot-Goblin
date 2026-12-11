@@ -8,17 +8,42 @@
     <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="collection.css">
 <link rel="stylesheet" href="pause.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="death.css">
 </head>
 <body>
 
     <div id="main-menu">
-        <h1>LOOT GOBLIN</h1>
+
+    <div class="home-background"></div>
+
+    <div class="home-content">
+
+        <div class="studio-name">
+            BAD MOOD DRAGON STUDIO
+        </div>
+
+        <h1>LOOT<br>GOBLIN</h1>
+
         <p>Enter the dungeon. Take everything.</p>
 
-        <button id="play-button">Play</button>
-        <button id="collection-button">Collection</button>
-        <button id="settings-button">Settings</button>
+        <div class="home-buttons">
+            <button id="play-button">PLAY</button>
+            <button id="collection-button">THE HOARD</button>
+            <button id="settings-button">SETTINGS</button>
+        </div>
+
+        <div class="build-label">
+            EARLY DEVELOPMENT BUILD
+        </div>
+
     </div>
+
+    <div class="home-scene">
+        <canvas id="home-art" width="640" height="640"></canvas>
+    </div>
+
+</div>
 
 <div id="collection-screen" hidden>
 
@@ -54,12 +79,12 @@
         <canvas id="game-canvas" width="960" height="540"></canvas>
     </div>
 
-<script src="weapons.js"></script>
-<script src="weapon-icons.js"></script>
+<script src="data/weapons.js"></script>
+<script src="assets/weapon-icons.js"></script>
 <script src="collection.js"></script>
-<script src="gribb.js"></script>
+<script src="assets/sprites/gribb/gribb.js"></script>
 <script src="held-weapons.js"></script>
-<script src="floor1-5.js"></script>
+<script src="assets/sprites/enemies/floor1-5.js"></script>
 <script src="bosses.js"></script>
 <script src="boss-loot.js"></script>
 <script src="dungeon.js"></script>
@@ -164,5 +189,69 @@
 </div>
 <script src="pause.js"></script>
 <script src="intro.js"></script>
+<script src="home.js"></script>
+<div id="death-screen" hidden>
+    <div class="death-panel">
+
+        <canvas id="death-gribb"
+            width="64" height="64">
+        </canvas>
+
+        <h1>GRIBB HAS FALLEN</h1>
+
+        <p id="death-message">
+            Even greed has its limits.
+        </p>
+
+        <div class="death-summary">
+            <h2>RUN SUMMARY</h2>
+
+            <div class="death-stat">
+                <span>Floor Reached</span>
+                <span id="death-floor">—</span>
+            </div>
+
+            <div class="death-stat">
+                <span>Rooms Cleared</span>
+                <span id="death-rooms">—</span>
+            </div>
+
+            <div class="death-stat">
+                <span>Enemies Slain</span>
+                <span id="death-kills">—</span>
+            </div>
+
+            <div class="death-stat">
+                <span>Gold Collected</span>
+                <span id="death-gold">—</span>
+            </div>
+
+            <div class="death-stat">
+                <span>Time Survived</span>
+                <span id="death-time">—</span>
+            </div>
+
+            <div class="death-stat">
+                <span>Rarest Loot</span>
+                <span id="death-rarity">—</span>
+            </div>
+        </div>
+
+        <button id="death-retry">
+            TRY AGAIN
+        </button>
+
+        <button id="death-home">
+            RETURN HOME
+        </button>
+
+        <p class="death-footer">
+            The dungeon awaits your return.
+        </p>
+
+    </div>
+</div>
+<script src="death.js"></script>
+<script src="audio.js"></script>
 </body>
 </html>

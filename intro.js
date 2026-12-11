@@ -5,7 +5,7 @@
 
     intro.innerHTML = `
         <div class="studio-content">
-            <div class="studio-name">
+            <div class="intro-studio-name">
                 BAD MOOD<br>DRAGON
             </div>
             <div class="studio-line"></div>
@@ -34,15 +34,15 @@
             animation: studioReveal 1.5s ease forwards;
         }
 
-        .studio-name {
-            font-family: Georgia, serif;
-            font-size: clamp(32px, 7vw, 76px);
-            font-weight: bold;
-            letter-spacing: 8px;
-            line-height: 1.15;
-            color: #d4af37;
-            text-shadow: 0 0 25px #d4af3740;
-        }
+                    #studio-intro .intro-studio-name {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 7vw, 76px);
+    font-weight: bold;
+    letter-spacing: 8px;
+    line-height: 1.15;
+    color: #d4af37;
+    text-shadow: 0 0 25px #d4af3740;
+}
 
         .studio-line {
             width: 65%;
@@ -81,6 +81,7 @@
 
         finished = true;
         intro.style.opacity = "0";
+	intro.style.pointerEvents = "none";
 
         document.removeEventListener("keydown", skipIntro, true);
 

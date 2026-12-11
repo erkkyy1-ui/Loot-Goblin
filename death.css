@@ -1,0 +1,112 @@
+#death-screen[hidden] {
+    display: none !important;
+}
+
+#death-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    background: radial-gradient(
+        ellipse at center,
+        #291719,
+        #090808 75%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    font-family: Arial, sans-serif;
+    color: #d4af37;
+}
+
+.death-panel {
+    width: min(420px, 90vw);
+    padding: 24px;
+    text-align: center;
+    box-sizing: border-box;
+    animation: deathReveal 1s ease forwards;
+}
+
+.death-panel h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    color: #c94b4b;
+    margin: 12px 0;
+    text-shadow: 0 0 25px #a52a2a55;
+}
+
+#death-message {
+    color: #b5a397;
+    font-style: italic;
+    font-size: 15px;
+}
+
+.death-summary {
+    margin: 20px 0;
+    padding: 15px 0;
+    border-top: 1px solid #594335;
+    border-bottom: 1px solid #594335;
+}
+
+.death-summary h2 {
+    font-size: 14px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.death-stat {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0;
+    font-size: 15px;
+    color: #c4b8a8;
+}
+
+.death-stat span:last-child {
+    color: #e5c46d;
+    font-weight: bold;
+}
+
+#death-screen button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 13px;
+    font-size: 15px;
+    letter-spacing: 3px;
+    border: 1px solid #a88b49;
+    background: #211c17;
+    color: #e5c46d;
+    cursor: pointer;
+}
+
+#death-retry {
+    background: #c5a052 !important;
+    color: #17120b !important;
+}
+
+#death-screen button:hover {
+    filter: brightness(1.2);
+}
+
+.death-footer {
+    color: #786c60;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+#death-gribb {
+    width: 128px;
+    height: 128px;
+    image-rendering: pixelated;
+}
+
+@keyframes deathReveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

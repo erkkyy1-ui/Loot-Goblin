@@ -144,13 +144,26 @@ if (floor === 1 && room === 5) {
         spawnEnemy(x, y, type);
     }
 }
-
+let runStats = {
+    roomsCleared: 0,
+    enemiesSlain: 0,
+    goldCollected: 0,
+    timeSurvived: 0,
+    rarestLoot: "None"
+};
 // START GAME
 
 document.getElementById("play-button").addEventListener("click", () => {
     menu.hidden = true;
     gameScreen.hidden = false;
     playing = true;
+runStats = {
+    roomsCleared: 0,
+    enemiesSlain: 0,
+    goldCollected: 0,
+    timeSurvived: 0,
+    rarestLoot: "None"
+};
 
     player.x = 480;
     player.y = 270;
@@ -308,6 +321,7 @@ if (attacking && distance <= weapon.range + hitboxRadius) {
             enemy.health = Math.max(0, enemy.health - weapon.damage);
 
             if (enemy.health === 0) {
+runStats.enemiesSlain++;
                dropGold(enemy.x, enemy.y, enemy.gold);
 if (enemy.bossNumber) {
 
@@ -336,11 +350,24 @@ if (enemy.bossNumber) {
     }
 
     if (player.health <= 0) {
-        playing = false;
-        gameScreen.hidden = true;
-        menu.hidden = false;
-        alert("Gribb has fallen!");
-    }
+    playing = false;
+    gameScreen.hidden = true;
+    menu.hidden = true;
+
+    showDeathScreen({
+    floor: floor,
+    rooms: runStats.roomsCleared,
+    kills: runStats.enemiesSlain,
+    gold: runStats.goldCollected,
+    time: Math.floor(runStats.timeSurvived / 60)
+        + ":" +
+        String(Math.floor(runStats.timeSurvived % 60))
+        .padStart(2, "0"),
+    rarity: runStats.rarestLoot
+});
+
+    return;
+}
 }
 
 // LOOT SYSTEM
@@ -379,6 +406,7 @@ function updateLoot() {
 
         if (distance < 28) {
             player.gold += item.amount;
+runStats.goldCollected += item.amount;
             loot.splice(i, 1);
         }
     }
@@ -428,6 +456,7 @@ function updateDoor() {
     );
 
     if (distance < 40) {
+runStats.roomsCleared++;
         room++;
 
         player.x = 480;
@@ -488,14 +517,28 @@ function drawDoor() {
 
 function rollWeapon() {
     const roll = Math.random();
+    let rarity;
 
-    if (roll < 0.35) return "dagger";
-    if (roll < 0.65) return "club";
-    if (roll < 0.90) return "sword";
+    if (roll < 0.60) {
+        rarity = "Common";
+    } else if (roll < 0.85) {
+        rarity = "Uncommon";
+    } else if (roll < 0.97) {
+        rarity = "Rare";
+    } else {
+        rarity = "Epic";
+    }
 
-    return "axe";
+    const pool = Object.keys(weapons).filter(type =>
+        type !== "fists" &&
+        !weapons[type].bossExclusive &&
+        weapons[type].rarity === rarity
+    );
+
+    if (pool.length === 0) return "dagger";
+
+    return pool[Math.floor(Math.random() * pool.length)];
 }
-
 function updateChest() {
     if (roomCleared() && !chestChecked) {
         chestChecked = true;
@@ -521,6 +564,22 @@ function updateChest() {
             if (distance < 65) {
                 player.weapon = weaponDrop.type;
 discoverWeapon(player.weapon);
+const rarityOrder = [
+    "None", "Common", "Uncommon",
+    "Rare", "Epic", "Legendary", "Mythic"
+];
+
+const foundWeapon = weapons[player.weapon];
+
+if (
+    rarityOrder.indexOf(foundWeapon.rarity) >
+    (runStats.rarestLootRank ?? 0)
+) {
+    runStats.rarestLootRank =
+        rarityOrder.indexOf(foundWeapon.rarity);
+
+    runStats.rarestLoot = foundWeapon.name;
+}
                 weaponDrop = null;
                 attackFlash = 0;
                 return;
@@ -817,6 +876,7 @@ function gameLoop(now) {
     lastTime = now;
 
     if (playing && !isPaused) {
+	runStats.timeSurvived += dt;
         update(dt);
         updateEnemies(dt);
         updateCombat(dt);

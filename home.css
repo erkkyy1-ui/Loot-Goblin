@@ -1,0 +1,218 @@
+#main-menu {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    background: #141a14;
+    font-family: Arial, sans-serif;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+#main-menu[hidden] {
+    display: none;
+}
+
+/* DUNGEON BACKGROUND */
+
+.home-background {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(
+            ellipse at 80% 55%,
+            #51432955,
+            transparent 55%
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 76px,
+            #0c100c 76px,
+            #0c100c 82px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            #1c221a 0px,
+            #1c221a 150px,
+            #101510 150px,
+            #101510 156px
+        );
+    pointer-events: none;
+}
+
+.home-background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        #10151088,
+        transparent 80%
+    );
+}
+
+/* LEFT SIDE */
+
+.home-content {
+    position: relative;
+    z-index: 2;
+    width: 48%;
+    padding: 5vw;
+    box-sizing: border-box;
+}
+
+.studio-name {
+    color: #b9a477;
+    font-size: 13px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+/* GAME TITLE */
+
+#main-menu h1 {
+    font-family: Arial, sans-serif;
+    font-size: clamp(60px, 8vw, 130px);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -3px;
+    color: #f4cb69;
+    margin: 0;
+    text-align: left;
+    text-shadow: 0 4px 0 #735321;
+}
+
+#main-menu p {
+    color: #c6c2ad;
+    font-size: 17px;
+    margin: 22px 0 32px;
+    text-align: left;
+}
+
+/* MENU BUTTONS */
+
+.home-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 420px;
+}
+
+#main-menu button {
+    width: 100%;
+    margin: 0;
+    padding: 17px;
+    border: 2px solid #a88a48;
+    border-radius: 4px;
+    background: #22271f;
+    color: #e8c77d;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#main-menu #play-button {
+    background: #b58d3e;
+    color: #171910;
+}
+
+#main-menu button:hover {
+    background: #e8c77d;
+    color: #171910;
+    box-shadow: 0 0 20px #d4aa4444;
+    transform: translateX(5px);
+}
+
+/* DEVELOPMENT LABEL */
+
+.build-label {
+    margin-top: 45px;
+    color: #85877a;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* RIGHT SIDE ARTWORK */
+
+.home-scene {
+    position: relative;
+    z-index: 1;
+    width: 52%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#home-art {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    image-rendering: pixelated;
+}
+
+/* SMALLER SCREENS */
+
+@media (max-width: 700px) {
+    #main-menu {
+        flex-direction: column;
+    }
+
+    .home-content {
+        width: 100%;
+        padding: 30px;
+    }
+
+    .home-scene {
+        width: 90%;
+    }
+
+    #main-menu h1 {
+        font-size: 65px;
+    }
+}
+#main-menu {
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+.home-content {
+    width: 50%;
+    flex-shrink: 0;
+    padding: 5vw 6vw;
+}
+
+.home-scene {
+    width: 50%;
+    flex-shrink: 0;
+}
+
+#main-menu h1 {
+    font-size: clamp(48px, 7.5vw, 120px);
+}
+
+#home-art {
+    width: 100%;
+    max-width: 750px;
+    max-height: 95vh;
+    object-fit: contain;
+}
+
+.home-buttons {
+    max-width: 420px;
+}
